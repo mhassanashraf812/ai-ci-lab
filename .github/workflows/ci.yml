@@ -75,6 +75,7 @@ jobs:
           cat reports/ai_review.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Post the review as a PR comment
+        if: always() && hashFiles('reports/ai_review.md') != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh pr comment ${{ github.event.pull_request.number }} --body-file reports/ai_review.md

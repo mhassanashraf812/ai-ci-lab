@@ -1,6 +1,6 @@
 import pytest
 
-from app.grades import average, gpa, is_pass, letter_grade
+from app.grades import average, bonus_marks, gpa, is_pass, letter_grade
 
 
 @pytest.mark.parametrize(
@@ -39,6 +39,14 @@ def test_gpa_weighted_by_credit_hours():
     assert gpa([(90, 3), (65, 1)]) == 3.5
 
 
+def test_gpa_rounds_to_two_decimals():
+    assert gpa([(90, 1), (90, 1), (65, 1)]) == 3.33
+
+
+def test_gpa_uses_b_grade_points():
+    assert gpa([(80, 1)]) == 3.0
+
+
 def test_gpa_zero_credits():
     with pytest.raises(ValueError):
         gpa([])
@@ -58,3 +66,29 @@ def test_is_pass_at_and_above_boundary(marks):
 def test_is_pass_rejects_out_of_range(bad):
     with pytest.raises(ValueError):
         is_pass(bad)
+
+
+def test_bonus_marks():
+    assert bonus_marks(90, "2+3") == 95
+
+
+def test_bonus_marks_supports_basic_arithmetic():
+    assert bonus_marks(10, "5-2") == 13
+    assert bonus_marks(10, "5*2") == 20
+    assert bonus_marks(10, "8/2") == 14
+
+
+def test_bonus_marks_rejects_code():
+    with pytest.raises(ValueError):
+        bonus_marks(90, "__import__('os').system('echo unsafe')")
+
+
+def test_bonus_marks_rejects_division_by_zero():
+    with pytest.raises(ValueError):
+        bonus_marks(90, "2/0")
+
+
+def test_bonus_marks_rejects_non_finite_result():
+    expression = "1" + "0" * 400 + "+1"
+    with pytest.raises(ValueError):
+        bonus_marks(0, expression)
