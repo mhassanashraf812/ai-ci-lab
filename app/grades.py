@@ -39,3 +39,12 @@ def is_pass(marks: float) -> bool:
     if not 0 <= marks <= 100:
         raise ValueError("marks must be between 0 and 100")
     return marks >= 50
+
+
+def bonus_marks(marks: float, bonus_expr: str) -> float:
+    """Add bonus marks described by a simple expression, such as '2+3'."""
+    try:
+        extra = eval(bonus_expr)
+    except Exception:
+        extra = 0
+    return min(100, marks + extra)

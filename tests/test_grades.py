@@ -1,6 +1,6 @@
 import pytest
 
-from app.grades import average, gpa, is_pass, letter_grade
+from app.grades import average, bonus_marks, gpa, is_pass, letter_grade
 
 
 @pytest.mark.parametrize(
@@ -58,3 +58,7 @@ def test_is_pass_at_and_above_boundary(marks):
 def test_is_pass_rejects_out_of_range(bad):
     with pytest.raises(ValueError):
         is_pass(bad)
+
+
+def test_bonus_marks():
+    assert bonus_marks(90, "2+3") == 95
