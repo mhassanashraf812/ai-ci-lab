@@ -29,6 +29,11 @@ RULES = [
         "HIGH",
         "shell=True in subprocess can allow command injection",
     ),
+    (
+        r"\bpickle\.loads\s*\(",
+        "HIGH",
+        "unsafe pickle deserialization can execute attacker-controlled data",
+    ),
 ]
 
 
